@@ -23,6 +23,7 @@ jobs:
         run: |
           mkdir -p _site
           for archive in site-part-*.zip; do unzip -oq "$archive" -d _site; done
+          unzip -oq site-update-dec02.zip -d _site
           test -f _site/index.html
           test -f _site/lesson23/index.html
       - uses: actions/upload-pages-artifact@v4
