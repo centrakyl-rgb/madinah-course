@@ -26,6 +26,7 @@ jobs:
           unzip -oq site-update-dec02.zip -d _site
           unzip -oq english-course.zip -d _site
           unzip -oq english-update.zip -d _site
+          for archive in english-update-part*.zip; do unzip -oq "$archive" -d _site; done
           test -f _site/english/index.html
           test -f _site/english/course.json
           test -f _site/index.html
