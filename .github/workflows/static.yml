@@ -27,6 +27,8 @@ jobs:
           unzip -oq english-course.zip -d _site
           unzip -oq english-update.zip -d _site
           for archive in english-update-part*.zip; do unzip -oq "$archive" -d _site; done
+          printf '\n.picture.atlas img{max-height:none;max-width:none;object-fit:fill}\n' >> _site/english/style.css
+          sed -i 's/style.css?v=[a-f0-9]*/style.css?v=atlas-height-fix1/g' _site/english/index.html
           test -f _site/english/index.html
           test -f _site/english/course.json
           test -f _site/index.html
