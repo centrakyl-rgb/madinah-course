@@ -30,6 +30,7 @@ jobs:
           printf '\n.picture.atlas img{max-height:none;max-width:none;object-fit:fill}\n' >> _site/english/style.css
           printf '%s\n' '.picture.atlas{height:auto}.picture.atlas:has(img[src$="clothes-town-vocabulary.webp"]){aspect-ratio:1/2}.picture.atlas:has(img[src$="home-geography-vocabulary.webp"]){aspect-ratio:3/4}.picture.atlas:has(img[src$="body-parts-vocabulary.webp"]){aspect-ratio:1247/1261}' >> _site/english/style.css
           sed -i 's/style.css?v=[a-f0-9]*/style.css?v=atlas-height-fix2/g' _site/english/index.html
+          unzip -oq english-card-hotfix.zip -d _site
           test -f _site/english/index.html
           test -f _site/english/course.json
           test -f _site/index.html
